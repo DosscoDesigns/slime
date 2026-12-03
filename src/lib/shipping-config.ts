@@ -7,7 +7,7 @@
  *
  * Where each number came from:
  *   - 2026-12-02, weighed by Jason (Silva order: 20G + mixer + 10 goggles +
- *     12 sprayers, 4 lb 3 oz = 67 oz in an 18x14x3 box):
+ *     12 sprayers, all 12 confirmed in the box, 4 lb 3 oz = 67 oz in an 18x14x3 box):
  *       - 20G kit in its package: 11.4 oz. One pouch is ~68-74 g (~2.5 oz).
  *       - Mixer paddle: 9 oz.
  *       - Goggles: 10 wrapped in paper = 9.5 oz (0.95 oz each).
@@ -69,6 +69,21 @@ export const ACCESSORY_BOX: Box = { id: "accessory", lengthIn: 24, widthIn: 13, 
  * UPS's 139 divisor it bills a 6 lb minimum against 14 lb for ACCESSORY_BOX.
  */
 export const BOX_18X14X3: Box = { id: "18x14x3", lengthIn: 18, widthIn: 14, heightIn: 3, weightOz: 11.1 };
+
+/**
+ * The add-on box from here on (Jason, 2026-12-02: buying 18x12x3; 18x14x3 is
+ * the stock on hand). 18" is set by the mixer paddle and the sprayers, which
+ * are the same length. Weight is ESTIMATED: BOX_18X14X3 scaled by surface
+ * area (612 vs 696 sq in). Weigh an empty one, with its usual paper, and
+ * replace it.
+ *
+ * UPS (divisor 139) bills at least 5 lb for this box. Avoid deep boxes at this
+ * length: 18x12x4 bills at least 7 lb and 18x8x8 at least 9 lb. USPS charges
+ * no dim weight on any of them (all under 1 cu ft).
+ *
+ * NOT used by checkout yet: needs a capacity rule for which carts fit.
+ */
+export const BOX_18X12X3: Box = { id: "18x12x3", lengthIn: 18, widthIn: 12, heightIn: 3, weightOz: 9.8 };
 
 /** Most pouches KIT_BOX holds (one 80G kit). */
 export const KIT_BOX_MAX_POUCHES = 16;
