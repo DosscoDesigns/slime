@@ -81,9 +81,17 @@ export const BOX_18X14X3: Box = { id: "18x14x3", lengthIn: 18, widthIn: 14, heig
  * length: 18x12x4 bills at least 7 lb and 18x8x8 at least 9 lb. USPS charges
  * no dim weight on any of them (all under 1 cu ft).
  *
- * NOT used by checkout yet: needs a capacity rule for which carts fit.
+ * Checkout packs one kit (any size or color mix) plus add-ons up to
+ * ADDON_BOX_MAX in this box; bigger carts go in ACCESSORY_BOX.
  */
 export const BOX_18X12X3: Box = { id: "18x12x3", lengthIn: 18, widthIn: 12, heightIn: 3, weightOz: 9.8 };
+
+/** Most of each add-on BOX_18X12X3 holds alongside one kit (Jason, 2026-12-02). */
+export const ADDON_BOX_MAX: Record<string, number> = {
+  sprayers: 12,
+  mixer: 1,
+  goggles: 16,
+};
 
 /** Most pouches KIT_BOX holds (one 80G kit). */
 export const KIT_BOX_MAX_POUCHES = 16;
