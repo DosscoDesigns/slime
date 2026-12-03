@@ -15,7 +15,9 @@ import type { CartLineInput } from "./pricing";
 import { SHIPPING_FREE_THRESHOLD_CENTS } from "./pricing";
 import {
   ACCESSORY_BOX,
+  ADDON_BOX_MAX,
   ADDON_OZ,
+  BOX_18X12X3,
   DEFAULT_SERVICE_ID,
   HANDLING_CENTS,
   KIT_BOX,
@@ -60,20 +62,34 @@ export function parcelForCart(items: CartLineInput[]): PackedParcel {
   let contentsOz = 0;
   let pouches = 0;
   let hasAddons = false;
+  let kits = 0;
+  const addonCount: Record<string, number> = {};
 
   for (const item of items) {
     const qty = Number.isInteger(item.quantity) && item.quantity > 0 ? item.quantity : 1;
     const gallons = Number(item.gallons);
     contentsOz += (KIT_CONTENTS_OZ[gallons] ?? 0) * qty;
     pouches += Math.round(gallons * POUCHES_PER_GALLON) * qty;
+    kits += qty;
     for (const a of item.addons ?? []) {
       if (!(a.quantity > 0)) continue;
       hasAddons = true;
       contentsOz += (ADDON_OZ[a.id] ?? 0) * a.quantity * qty;
+      addonCount[a.id] = (addonCount[a.id] ?? 0) + a.quantity * qty;
     }
   }
 
-  const box: Box = hasAddons || pouches > KIT_BOX_MAX_POUCHES ? ACCESSORY_BOX : KIT_BOX;
+  // One kit plus add-ons within ADDON_BOX_MAX fits the flat 18x12x3 box.
+  // Anything else falls back to ACCESSORY_BOX.
+  const fitsAddonBox =
+    kits <= 1 &&
+    pouches <= KIT_BOX_MAX_POUCHES &&
+    Object.entries(addonCount).every(([id, n]) => n <= (ADDON_BOX_MAX[id] ?? 0));
+  const box: Box = !hasAddons && pouches <= KIT_BOX_MAX_POUCHES
+    ? KIT_BOX
+    : hasAddons && fitsAddonBox
+      ? BOX_18X12X3
+      : ACCESSORY_BOX;
   const weightLb = Math.round(((contentsOz + box.weightOz) / 16) * 100) / 100;
   return {
     boxId: box.id,

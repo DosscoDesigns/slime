@@ -5,30 +5,31 @@
  * Everything is in OUNCES, packed and ready to ship (pouches, instructions,
  * bag), EXCLUDING the box. The box's own weight is added once per parcel.
  *
- * Where each number came from (2026-11-25):
- *   - 20G kit: weighed. Jason shipped one alone at 15.6 oz in the kit box,
- *     minus the box's ~5 oz.
- *   - 40G kit: weighed at 1 lb 7 oz (23 oz) in Sept 2026 in a 9x6x3 box
- *     (~3 oz). Contents ≈ 20 oz.
- *   - 80G kit: ESTIMATE. The two weighed kits give ~2.35 oz per pouch plus
- *     ~1.2 oz of overhead; 80G is 16 pouches.
- *   - Add-ons: ESTIMATES, calibrated to the real 2026-11-21 order (40G + mixer
- *     + 10 goggles + 10 sprayers) that shipped at 5.2 lb in the 24x13x6 box.
- *     Mixer ≈ a steel paint-mixer paddle (~9 oz listed); goggles ≈ Hyper
- *     Tough safety glasses (~1 oz each, plus packaging); sprayers take the
- *     remainder. Weigh one of each and replace these.
+ * Where each number came from:
+ *   - 2026-12-02, weighed by Jason (Silva order: 20G + mixer + 10 goggles +
+ *     12 sprayers, all 12 confirmed in the box, 4 lb 3 oz = 67 oz in an 18x14x3 box):
+ *       - 20G kit in its package: 11.4 oz. One pouch is ~68-74 g (~2.5 oz).
+ *       - Mixer paddle: 9 oz.
+ *       - Goggles: 10 wrapped in paper = 9.5 oz (0.95 oz each).
+ *       - Sprayers: 6 = 13 oz (one alone is 2 oz), so ~2.17 oz each packed.
+ *       - So the 18x14x3 box with its paper and tape is ~11.1 oz
+ *         (67 - 11.4 - 9 - 9.5 - 26).
+ *   - 40G / 80G kits: from the 20G weighing. 2.5 oz per pouch plus 1.4 oz of
+ *     overhead (instructions, outer bag), so 8 pouches = 21.4 and
+ *     16 = 41.4. 40G was weighed at ~20 oz in Sept 2026 with older pouches.
+ *     Weigh one of each and replace these.
  */
 
 export const KIT_CONTENTS_OZ: Record<number, number> = {
-  20: 10.6,
-  40: 20,
-  80: 38.8,
+  20: 11.4,
+  40: 21.4,
+  80: 41.4,
 };
 
 export const ADDON_OZ: Record<string, number> = {
   mixer: 9,
-  goggles: 1.2,
-  sprayers: 2.6,
+  goggles: 0.95,
+  sprayers: 2.17,
 };
 
 export interface Box {
@@ -57,6 +58,40 @@ export const KIT_BOX: Box = { id: "kit", lengthIn: 10, widthIn: 8, heightIn: 5, 
  * available.
  */
 export const ACCESSORY_BOX: Box = { id: "accessory", lengthIn: 24, widthIn: 13, heightIn: 6, weightOz: 16 };
+
+/**
+ * The 18x14x3 box the 2026-12-02 Silva order shipped in (20G + mixer +
+ * 10 goggles + 12 sprayers). Its weight is measured: the order's total minus
+ * its weighed contents, so it includes paper fill and tape.
+ *
+ * NOT used by checkout yet. Its capacity limit isn't known (it won't hold an
+ * 80G with add-ons), and Jason is choosing between 18x12x3 and 18x12x4. At
+ * UPS's 139 divisor it bills a 6 lb minimum against 14 lb for ACCESSORY_BOX.
+ */
+export const BOX_18X14X3: Box = { id: "18x14x3", lengthIn: 18, widthIn: 14, heightIn: 3, weightOz: 11.1 };
+
+/**
+ * The add-on box from here on (Jason, 2026-12-02: buying 18x12x3; 18x14x3 is
+ * the stock on hand). 18" is set by the mixer paddle and the sprayers, which
+ * are the same length. Weight is ESTIMATED: BOX_18X14X3 scaled by surface
+ * area (612 vs 696 sq in). Weigh an empty one, with its usual paper, and
+ * replace it.
+ *
+ * UPS (divisor 139) bills at least 5 lb for this box. Avoid deep boxes at this
+ * length: 18x12x4 bills at least 7 lb and 18x8x8 at least 9 lb. USPS charges
+ * no dim weight on any of them (all under 1 cu ft).
+ *
+ * Checkout packs one kit (any size or color mix) plus add-ons up to
+ * ADDON_BOX_MAX in this box; bigger carts go in ACCESSORY_BOX.
+ */
+export const BOX_18X12X3: Box = { id: "18x12x3", lengthIn: 18, widthIn: 12, heightIn: 3, weightOz: 9.8 };
+
+/** Most of each add-on BOX_18X12X3 holds alongside one kit (Jason, 2026-12-02). */
+export const ADDON_BOX_MAX: Record<string, number> = {
+  sprayers: 12,
+  mixer: 1,
+  goggles: 16,
+};
 
 /** Most pouches KIT_BOX holds (one 80G kit). */
 export const KIT_BOX_MAX_POUCHES = 16;

@@ -11,6 +11,7 @@ import {
 } from "./shipping-quote";
 import {
   ACCESSORY_BOX,
+  BOX_18X12X3,
   HANDLING_CENTS,
   KIT_BOX,
   SHIPPING_FALLBACK_CENTS,
@@ -46,27 +47,43 @@ describe("parcelForCart", () => {
     expect(p.weightLb).toBeCloseTo(15.6 / 16, 1);
   });
 
-  it("moves anything with add-ons to the accessory box", () => {
-    const p = parcelForCart([
-      { id: "k", quantity: 1, gallons: 40, addons: [{ id: "mixer", name: "m", priceCents: 0, quantity: 1 }] },
-    ]);
-    expect(p.boxId).toBe(ACCESSORY_BOX.id);
+  it("packs one kit with add-ons up to the limits in the 18x12x3 box", () => {
+    const addons = (s: number, m: number, g: number) => [
+      { id: "sprayers", name: "s", priceCents: 0, quantity: s },
+      { id: "mixer", name: "m", priceCents: 0, quantity: m },
+      { id: "goggles", name: "g", priceCents: 0, quantity: g },
+    ];
+    for (const gallons of [20, 40, 80]) {
+      expect(parcelForCart([{ id: "k", quantity: 1, gallons, addons: addons(12, 1, 16) }]).boxId).toBe(BOX_18X12X3.id);
+    }
+    expect(parcelForCart([{ id: "k", quantity: 1, gallons: 20, addons: addons(13, 1, 10) }]).boxId).toBe(ACCESSORY_BOX.id);
+    expect(parcelForCart([{ id: "k", quantity: 1, gallons: 20, addons: addons(12, 2, 10) }]).boxId).toBe(ACCESSORY_BOX.id);
+    expect(parcelForCart([{ id: "k", quantity: 1, gallons: 20, addons: addons(12, 1, 17) }]).boxId).toBe(ACCESSORY_BOX.id);
+    expect(parcelForCart([{ id: "k", quantity: 2, gallons: 20, addons: addons(1, 0, 0) }]).boxId).toBe(ACCESSORY_BOX.id);
+    expect(
+      parcelForCart([
+        { id: "a", quantity: 1, gallons: 20, addons: addons(1, 0, 0) },
+        { id: "b", quantity: 1, gallons: 20 },
+      ]).boxId
+    ).toBe(ACCESSORY_BOX.id);
   });
 
-  it("reproduces the real 2026-11-21 accessories order (5.2 lb)", () => {
+  it("reproduces the weighed 2026-12-02 Silva order's contents (67 oz less its 11.1 oz box)", () => {
     const p = parcelForCart([
       {
         id: "k",
         quantity: 1,
-        gallons: 40,
+        gallons: 20,
         addons: [
           { id: "mixer", name: "m", priceCents: 0, quantity: 1 },
           { id: "goggles", name: "g", priceCents: 0, quantity: 10 },
-          { id: "sprayers", name: "s", priceCents: 0, quantity: 10 },
+          { id: "sprayers", name: "s", priceCents: 0, quantity: 12 },
         ],
       },
     ]);
-    expect(p.weightLb).toBeCloseTo(5.2, 1);
+    // parcelForCart adds the accessory box; take it back out to compare contents.
+    expect(p.boxId).toBe(BOX_18X12X3.id);
+    expect(p.weightLb * 16 - BOX_18X12X3.weightOz).toBeCloseTo(67 - 11.1, 0);
   });
 
   it("moves more pouches than the kit box holds to the bigger box", () => {
