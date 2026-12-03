@@ -53,20 +53,21 @@ describe("parcelForCart", () => {
     expect(p.boxId).toBe(ACCESSORY_BOX.id);
   });
 
-  it("reproduces the real 2026-11-21 accessories order (5.2 lb)", () => {
+  it("reproduces the weighed 2026-12-02 Silva order's contents (67 oz less its 11.1 oz box)", () => {
     const p = parcelForCart([
       {
         id: "k",
         quantity: 1,
-        gallons: 40,
+        gallons: 20,
         addons: [
           { id: "mixer", name: "m", priceCents: 0, quantity: 1 },
           { id: "goggles", name: "g", priceCents: 0, quantity: 10 },
-          { id: "sprayers", name: "s", priceCents: 0, quantity: 10 },
+          { id: "sprayers", name: "s", priceCents: 0, quantity: 12 },
         ],
       },
     ]);
-    expect(p.weightLb).toBeCloseTo(5.2, 1);
+    // parcelForCart adds the accessory box; take it back out to compare contents.
+    expect(p.weightLb * 16 - ACCESSORY_BOX.weightOz).toBeCloseTo(67 - 11.1, 0);
   });
 
   it("moves more pouches than the kit box holds to the bigger box", () => {
