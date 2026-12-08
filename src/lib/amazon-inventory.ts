@@ -3,7 +3,7 @@
  *
  * Read-only: getInventorySummaries, filtered to our own seller SKUs so it
  * never pages through the account's ~2,700 legacy book listings. The LWA
- * credentials (op://DEV/slime.amazon.prod) have no NEXT_PUBLIC_ prefix and
+ * credentials (op://THESLIMECO/slime.amazon.prod) have no NEXT_PUBLIC_ prefix and
  * must never reach the browser.
  */
 import { AMAZON_LISTINGS } from "@/lib/packaging";

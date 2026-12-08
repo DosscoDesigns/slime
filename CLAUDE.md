@@ -15,7 +15,7 @@
 
 **The one sanctioned place the recipe is used in the app** is the admin batch
 calculator (`/admin/manufacturing`). It reads the recipe at request time from the
-server-only `SLIME_RECIPE` env var (vault: `op://DEV/slime.recipe`), after
+server-only `SLIME_RECIPE` env var (vault: `op://THESLIMECO/slime.recipe`), after
 `requireAdmin()`, and renders only computed amounts. The repo holds the math
 (`src/lib/manufacturing.ts`) and the loader (`src/lib/recipe.ts`), never the numbers;
 tests use an obviously fake recipe. Never add a fallback/default recipe in code.
@@ -95,7 +95,7 @@ Copy `.env.example` to `.env.local` and fill in values:
 `www.theslimecompany.com` via Vercel (`dossco/slime`), so **a merge to `main` is a
 production release** — there is no staging step. Live keys are on
 `acct_1KqoeGD4Rj7DgZGG` (Dossco Designs LLC); secrets live in 1Password DEV as
-`dd.stripe.slime` and `dd.mailgun.slime`.
+`dd.stripe.prod` and `slime.mailgun.prod`.
 
 - **PaymentIntents + Stripe Elements**, not Checkout Sessions. That's why there's no
   `allow_promotion_codes` — discounts are computed server-side (`src/lib/coupons.ts`).

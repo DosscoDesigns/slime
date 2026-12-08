@@ -57,7 +57,7 @@ export default async function Manufacturing({
     if (submitted) plan = planBatch(recipe, { amountLb, base, colors });
   } catch (e) {
     if (e instanceof RecipeConfigError) {
-      error = `Recipe not configured: ${e.message}. Set SLIME_RECIPE from 1Password (op://DEV/slime.recipe).`;
+      error = `Recipe not configured: ${e.message}. Set SLIME_RECIPE from 1Password (op://THESLIMECO/slime.recipe).`;
     } else if (e instanceof BatchInputError) {
       error = e.message;
     } else {

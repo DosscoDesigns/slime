@@ -55,7 +55,7 @@ const doSend = flags.includes("--send");
 
 const op = (ref) => execFileSync("op", ["read", ref], { encoding: "utf8" }).trim();
 
-const stripeKey = op("op://DEV/dd.stripe.slime/secret_key");
+const stripeKey = op("op://DEV/dd.stripe.prod/secret_key");
 
 async function stripeGet(pathname) {
   const res = await fetch(`https://api.stripe.com/v1/${pathname}`, {
@@ -100,9 +100,9 @@ if (pi.metadata.shipping_email_sent_at) {
   );
 }
 
-const mgKey = op("op://DEV/dd.mailgun.slime/api_key");
-const mgDomain = op("op://DEV/dd.mailgun.slime/domain");
-const mgFrom = op("op://DEV/dd.mailgun.slime/from_email");
+const mgKey = op("op://THESLIMECO/slime.mailgun.prod/api_key");
+const mgDomain = op("op://THESLIMECO/slime.mailgun.prod/domain");
+const mgFrom = op("op://THESLIMECO/slime.mailgun.prod/from_email");
 
 const form = new URLSearchParams();
 form.set("from", mgFrom);
