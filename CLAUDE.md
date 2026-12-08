@@ -93,9 +93,14 @@ Copy `.env.example` to `.env.local` and fill in values:
 
 **🚨 PRODUCTION TAKES REAL MONEY (since 2026-09-03).** `main` auto-deploys to
 `www.theslimecompany.com` via Vercel (`dossco/slime`), so **a merge to `main` is a
-production release** — there is no staging step. Live keys are on
-`acct_1KqoeGD4Rj7DgZGG` (Dossco Designs LLC); secrets live in 1Password DEV as
-`dd.stripe.prod` and `slime.mailgun.prod`.
+production release** — there is no staging step. Since the 2026-12 cutover, Slime has
+its **own Stripe account**, `acct_1UkD2rRUtpyKbXgO` (The Slime Guys LLC), and its own
+Shippo account. Secrets live in the 1Password **THESLIMECO** vault (`slime.stripe.prod`,
+`slime.shippo.prod`, `slime.mailgun.prod`, …). Orders before the cutover live in DD's
+Stripe account (`acct_1KqoeGD4Rj7DgZGG`, `op://DEV/dd.stripe.prod`); refund those there.
+- **The secret key is a restricted key (`rk_live_`).** It needs write access to
+  PaymentIntents and Refunds, and read access to Charges. Adding a Stripe call to the
+  code may need a new permission on the key, or the call fails in production only.
 
 - **PaymentIntents + Stripe Elements**, not Checkout Sessions. That's why there's no
   `allow_promotion_codes` — discounts are computed server-side (`src/lib/coupons.ts`).
@@ -127,8 +132,9 @@ production release** — there is no staging step. Live keys are on
 - **Tracking email** goes out automatically when a label is bought in the admin, with a separate
   copy to info@. Order notifications (`ORDER_NOTIFICATION_EMAIL`) also go to info@.
 - **Webhook:** `/api/webhook` on `payment_intent.succeeded` → Mailgun order email.
-  The live endpoint is pinned to API version **2020-08-27**, which predates
-  `latest_charge` — `resolveCharge()` handles that; don't "simplify" it back.
+  The live endpoint is on API version **2026-11-18** (the old DD endpoint was pinned to
+  2020-08-27, which predates `latest_charge`). `resolveCharge()` handles both; don't
+  "simplify" it back.
 - **`NEXT_PUBLIC_*` is baked into the bundle at build time**, so an env-var change needs
   a redeploy. Verify by grepping the served `/_next/static/*.js` chunks for
   `pk_live`/`pk_test`, not the HTML.
