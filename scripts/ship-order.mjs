@@ -64,8 +64,8 @@ if (fs.existsSync(envLocal)) {
   }
 }
 
-process.env.SHIPPO_API_KEY ||= op("op://DEV/dd.shippo.slime/credential");
-const stripeKey = op("op://DEV/dd.stripe.slime/secret_key");
+process.env.SHIPPO_API_KEY ||= op("op://THESLIMECO/slime.shippo.prod/credential");
+const stripeKey = op("op://DEV/dd.stripe.prod/secret_key");
 
 /* ── args ── */
 const argv = process.argv.slice(2);
@@ -201,18 +201,18 @@ if (pi.metadata.shipping_email_sent_at) {
 
 const mail = renderShippingNotice({ pi, charge, tracking: label.trackingNumber });
 const form = new URLSearchParams();
-form.set("from", op("op://DEV/dd.mailgun.slime/from_email"));
+form.set("from", op("op://THESLIMECO/slime.mailgun.prod/from_email"));
 form.set("h:Reply-To", "info@theslimecompany.com");
 form.set("to", to.email);
 form.set("subject", mail.subject);
 form.set("text", mail.text);
 form.set("html", mail.html);
 const mg = await fetch(
-  `https://api.mailgun.net/v3/${op("op://DEV/dd.mailgun.slime/domain")}/messages`,
+  `https://api.mailgun.net/v3/${op("op://THESLIMECO/slime.mailgun.prod/domain")}/messages`,
   {
     method: "POST",
     headers: {
-      Authorization: `Basic ${Buffer.from(`api:${op("op://DEV/dd.mailgun.slime/api_key")}`).toString("base64")}`,
+      Authorization: `Basic ${Buffer.from(`api:${op("op://THESLIMECO/slime.mailgun.prod/api_key")}`).toString("base64")}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: form.toString(),

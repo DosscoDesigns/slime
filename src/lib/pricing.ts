@@ -20,7 +20,7 @@ import { SHIPPING_FALLBACK_CENTS } from "./shipping-config";
 export const SHIPPING_FREE_THRESHOLD_CENTS = 10000;
 
 /**
- * Florida sales tax rate. Dossco Designs / The Slime Co has nexus in FL
+ * Florida sales tax rate. The Slime Guys LLC (The Slime Co) has nexus in FL
  * only, so tax is collected solely on FL ship-to addresses. 7.5% is a flat
  * approximation (FL is 6% state + 0–1.5% county surtax) — matches rkpm.
  */

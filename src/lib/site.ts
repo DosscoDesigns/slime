@@ -18,8 +18,8 @@ export const SITE_TAGLINE = "Just add water.";
 export const SITE_DESCRIPTION =
   "Instant slime powder kits — just add water. Make 20 to 80 gallons of thick, colorful slime for youth groups, church events, parties, camps, and content shoots. Ships from Florida.";
 
-/** Legal entity behind the brand, used in Organization structured data. */
-export const LEGAL_NAME = "Dossco Designs LLC";
+/** Legal entity behind the brand (Terms, Privacy, Contact, Organization JSON-LD). */
+export const LEGAL_NAME = "The Slime Guys LLC";
 
 export const CONTACT_EMAIL = "info@theslimecompany.com";
 

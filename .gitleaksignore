@@ -13,7 +13,7 @@
 # keys off the "shippo_test_" prefix, so the literal has to carry that prefix,
 # and gitleaks' generic-api-key rule reads the trailing entropy as a key.
 # The value never existed; the real token lives in 1Password as
-# op://DEV/dd.shippo.slime/credential.
+# op://THESLIMECO/slime.shippo.prod/credential.
 #
 # The current source no longer trips the rule — the fixture is now
 # "shippo_test_notarealkey", verified against gitleaks directly rather than

@@ -2,7 +2,7 @@
  * Loads the production recipe. SERVER-ONLY.
  *
  * The recipe is a trade secret (see CLAUDE.md), so it is never committed. It
- * lives in 1Password (op://DEV/slime.recipe) and reaches the app as the
+ * lives in 1Password (op://THESLIMECO/slime.recipe) and reaches the app as the
  * SLIME_RECIPE env var — no NEXT_PUBLIC_ prefix, so it is never bundled for
  * the browser. Only the admin manufacturing screen reads it, after
  * requireAdmin(), and only computed amounts are rendered.
